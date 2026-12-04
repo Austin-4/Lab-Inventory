@@ -10,58 +10,23 @@
       max-width: 700px;
       margin: 24px auto;
       padding: 0 16px;
-      background: #f6f8fa;
     }
-    .card {
-      background: white;
-      border: 1px solid #d0d7de;
-      border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    input {
-      padding: 8px 10px;
-      border: 1px solid #d0d7de;
-      border-radius: 6px;
-      width: 100%;
+    .box {
+      border: 1px solid #ccc;
+      padding: 12px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
   <h1>Lab Inventory</h1>
 
-  <div class="card">
-    <input id="searchInput" placeholder="Search items..." />
+  <div class="box">
+    <strong>Ethanol 99%</strong> — Cabinet A — Qty: 5
   </div>
 
-  <div id="inventoryList"></div>
-
-  <script>
-    // Fake sample data for learning before connecting a real database
-    const sampleItems = [
-      { sku: "CHEM-01", name: "Ethanol 99%", location: "Cabinet A", qty: 5 },
-      { sku: "GLV-02", name: "Nitrile Gloves (Box)", location: "Shelf 3", qty: 2 }
-    ];
-
-    function renderList() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = sampleItems.filter(item =>
-        item.name.toLowerCase().includes(query) ||
-        item.sku.toLowerCase().includes(query)
-      );
-
-      document.getElementById("inventoryList").innerHTML = filtered
-        .map(item => `
-          <div class="card">
-            <strong>${item.name}</strong> (${item.sku})<br/>
-            <small>Location: ${item.location} | Qty: ${item.qty}</small>
-          </div>
-        `)
-        .join("");
-    }
-
-    document.getElementById("searchInput").addEventListener("input", renderList);
-    renderList();
-  </script>
+  <div class="box">
+    <strong>Nitrile Gloves (Box)</strong> — Shelf 3 — Qty: 2
+  </div>
 </body>
 </html>
