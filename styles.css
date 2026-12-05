@@ -1,0 +1,14 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 700px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.block{
+  border: 1px solid #999999;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+  background-color: #f7f7f7;
+}
