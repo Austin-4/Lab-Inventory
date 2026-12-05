@@ -4,19 +4,24 @@ body {
   margin: 24px auto;
   padding: 0 16px;
 }
-
+.layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
 .block{
+ flex: 1; 
   border: 1px solid #999999;
   border-radius: 8px;
   padding: 16px;
-  margin-top: 16px;
   background-color: #f7f7f7;
 }
 .side_bar{
+ width: 200px;
+  color: #cdd6f4;
   border: 1px solid #181825;
   border-radius: 20px;
   padding: 16px;
-  margin-top: 16px;
   background-color: #181825;
 }
   
