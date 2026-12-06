@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PIN Access - Lab Inventory</title>
+  <title>PIN Access - Project Plasma</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- PIN Entry Screen -->
-  <section id="pin-gate" class="pin-container">
+  <main id="pin-gate" class="pin-container">
     <div class="pin-card">
       <h1>Project Plasma</h1>
       <p class="pin-subtitle">Enter the 4-digit lab PIN to continue.</p>
@@ -30,57 +29,23 @@
 
       <p id="pin-error" class="pin-error" role="alert"></p>
     </div>
-  </section>
-
-  <!-- Unlocked Navigation Hub -->
-  <div id="app-shell" class="layout" hidden>
-    <nav class="side_bar">
-      <h2 class="brand">Project Plasma<br>Inventory System</h2>
-      <a href="pages/Dashboard.html" class="nav-btn">Dashboard</a>
-      <a href="pages/Equipment.html" class="nav-btn">Equipment</a>
-      <a href="pages/Checkout.html" class="nav-btn">Checkout</a>
-      <a href="pages/Returns.html" class="nav-btn">Returns</a>
-      <a href="pages/Add-Item.html" class="nav-btn">Add Item</a>
-      <a href="pages/Reports.html" class="nav-btn">Reports</a>
-      <button id="lock-btn" type="button" class="nav-btn lock-btn">Lock Session</button>
-    </nav>
-
-    <main class="content">
-      <h1>Inventory Access Granted</h1>
-      <p>Select a section from the sidebar to open its page.</p>
-    </main>
-  </div>
+  </main>
 
   <script>
     const CORRECT_PIN = "1234";
     const PIN_KEY = "plasma_pin_unlocked";
+    const DASHBOARD_URL = "pages/Dashboard.html";
 
-    const pinGate = document.getElementById("pin-gate");
-    const appShell = document.getElementById("app-shell");
+    // Skip PIN screen if already unlocked in this tab
+    if (sessionStorage.getItem(PIN_KEY) === "true") {
+      window.location.replace(DASHBOARD_URL);
+    }
+
     const pinForm = document.getElementById("pin-form");
     const pinInput = document.getElementById("pin-input");
     const pinError = document.getElementById("pin-error");
-    const lockBtn = document.getElementById("lock-btn");
 
-    function showUnlockedView() {
-      pinGate.hidden = true;
-      appShell.hidden = false;
-    }
-
-    function showLockedView() {
-      sessionStorage.removeItem(PIN_KEY);
-      appShell.hidden = true;
-      pinGate.hidden = false;
-      pinInput.value = "";
-      pinError.textContent = "";
-      pinInput.focus();
-    }
-
-    if (sessionStorage.getItem(PIN_KEY) === "true") {
-      showUnlockedView();
-    } else {
-      pinInput.focus();
-    }
+    pinInput.focus();
 
     pinForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -88,16 +53,13 @@
 
       if (enteredPin === CORRECT_PIN) {
         sessionStorage.setItem(PIN_KEY, "true");
-        pinError.textContent = "";
-        showUnlockedView();
+        window.location.href = DASHBOARD_URL;
       } else {
         pinError.textContent = "Incorrect PIN. Try again.";
         pinInput.value = "";
         pinInput.focus();
       }
     });
-
-    lockBtn.addEventListener("click", showLockedView);
   </script>
 </body>
 </html>
