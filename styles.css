@@ -176,3 +176,117 @@ body {
   color: #ff6b6b;
   font-size: 0.9rem;
 }
+.nav-btn {
+  display: block;
+  text-decoration: none;
+}
+
+/* Lock Session button at the bottom of .side_bar */
+.lock-btn {
+  margin-top: auto;
+  color: #ff7b7b;
+}
+
+.lock-btn:hover {
+  background-color: rgba(255, 107, 107, 0.14);
+  color: #ffd6d6;
+}
+
+/* Subtitle under h1 inside .content */
+.page-subtitle {
+  color: #9aa2c4;
+  font-size: 14px;
+  margin-top: -12px;
+  margin-bottom: 22px;
+}
+
+/* Large container card for tables and forms */
+.panel-card {
+  background-color: #1f1f2e;
+  border: 1px solid #2e2e42;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.data-table th {
+  color: #9aa2c4;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2e2e42;
+}
+
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid #2a2b3d;
+}
+
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-ok {
+  background-color: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+}
+
+.badge-out {
+  background-color: rgba(250, 204, 21, 0.15);
+  color: #facc15;
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: #9aa2c4;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #d6dcf5;
+  background-color: #161622;
+  border: 1px solid #2e2e42;
+  border-radius: 6px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #4a8fe7;
+}
+
+.primary-btn {
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #4a8fe7;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background-color: #3a7fd6;
+}
