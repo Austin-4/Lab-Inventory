@@ -1,1 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Project Plasma</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script>
+    if (sessionStorage.getItem("plasma_pin_unlocked") !== "true") {
+      window.location.replace("../index.html");
+    }
+  </script>
+</head>
+<body>
+  <div class="layout">
+    <nav class="side_bar">
+      <h2 class="brand">Project Plasma<br>Lab Inventory</h2>
+      <a href="Dashboard.html" class="nav-btn active">Dashboard</a>
+      <a href="Equipment.html" class="nav-btn">Equipment</a>
+      <a href="Checkout.html" class="nav-btn">Check Out</a>
+      <a href="Returns.html" class="nav-btn">Returns</a>
+      <a href="Add-Item.html" class="nav-btn">Add Item</a>
+      <a href="Reports.html" class="nav-btn">Reports</a>
+      <button id="lock-btn" type="button" class="nav-btn lock-btn">Lock Session</button>
+    </nav>
 
+    <main class="content">
+      <h1>Dashboard</h1>
+      <p class="page-subtitle">Overview of lab equipment and active loans.</p>
+
+      <div class="cards-row">
+        <div class="info-card">
+          <div class="card-title">Total Items</div>
+          <div class="card-value">42</div>
+        </div>
+        <div class="info-card">
+          <div class="card-title">Checked Out</div>
+          <div class="card-value">7</div>
+        </div>
+        <div class="info-card">
+          <div class="card-title">Available Now</div>
+          <div class="card-value">35</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Action</th>
+              <th>User</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Oscilloscope RIGOL DS1054Z</td>
+              <td>Checked Out</td>
+              <td>Bench 3</td>
+              <td><span class="badge badge-out">Out</span></td>
+            </tr>
+            <tr>
+              <td>Bench Power Supply 30V</td>
+              <td>Returned</td>
+              <td>Locker A</td>
+              <td><span class="badge badge-ok">Available</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("lock-btn").addEventListener("click", () => {
+      sessionStorage.removeItem("plasma_pin_unlocked");
+      window.location.href = "../index.html";
+    });
+  </script>
+</body>
+</html>
