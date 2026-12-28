@@ -1,1 +1,32 @@
+/* Colours */
+:root {
+  --bg: #161622;
+  --surface: #1f1f2e;
+  --surface-hover: #2a2b3d;
+  --border: #2e2e42;
 
+  --text: #d6dcf5;
+  --text-muted: #9aa2c4;
+
+  --accent: #4a8fe7;
+  --accent-hover: #3a7fd6;
+
+  --danger: #ff6b6b;
+  --danger-soft: #ff7b7b;
+  --success: #4ade80;
+  --warning: #facc15;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page defaults */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
