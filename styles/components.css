@@ -1,1 +1,227 @@
+/* Sidebar brand and navigation */
+.brand {
+  color: var(--accent);
+  font-size: 18px;
+  text-align: center;
+  margin-bottom: 20px;
+}
 
+.nav-btn {
+  display: block;
+  width: 100%;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background-color: var(--surface-hover);
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+}
+
+/* Lock button sits at the bottom of the sidebar */
+.lock-btn {
+  margin-top: auto;
+  color: var(--danger-soft);
+}
+
+.lock-btn:hover {
+  background-color: rgba(255, 107, 107, 0.14);
+  color: #ffd6d6;
+}
+
+/* Cards */
+.info-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  width: 200px;
+  min-height: 95px;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.card-title {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.card-value {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* Large container for tables and forms */
+.panel-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.data-table th {
+  color: var(--text-muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--surface-hover);
+}
+
+/* Status badges */
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-ok {
+  background-color: rgba(74, 222, 128, 0.15);
+  color: var(--success);
+}
+
+.badge-out {
+  background-color: rgba(250, 204, 21, 0.15);
+  color: var(--warning);
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Buttons */
+.primary-btn,
+.pin-btn {
+  font-family: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+.primary-btn {
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+
+.pin-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+.primary-btn:hover,
+.pin-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* PIN card */
+.pin-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.pin-card h1 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 1.75rem;
+}
+
+.pin-subtitle {
+  margin: 0 0 28px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.pin-card label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.pin-input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  font-size: 1.75rem;
+  letter-spacing: 0.5rem;
+  text-align: center;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.pin-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.pin-error {
+  min-height: 1.25rem;
+  margin: 14px 0 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
